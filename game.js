@@ -561,7 +561,22 @@ function itibarNoteHtml(ch) {
   var tip = d === 2 ? "Ailen arkanda: iyi huyları tam çalışıyor." : d === 1 ? "Aile mesafeli: iyi huyların etkisi azaldı, kötü huylar sürüyor. İtibar ve gönül yükselirse yeniden açılır." : "Aile küs: iyi huyların neredeyse etkisi kalmadı, kötü huylar sürüyor. Barışmak için itibar ve gönül gerek.";
   return '<h3 class="sectionTitle" style="font-size:18px">Aile durumu</h3><div class="kvWaits' + (lost || d === 0 ? " lost" : "") + '"><div class="kvWaitsT">🏠 ' + esc(S.family) + ' ailesi</div><div>' + head + "</div><div>" + tip + "</div><ul>" + lines.join("") + "</ul></div>";
 }
-function nextChapter() { var ch = S.ch + 1; S.ch = ch; S.chFlags = S.chFlags || {}; S.chFlags[ch] = S.flags.slice(); S.plan = buildPlan(S, ch); S.pi = 0; S.chStart[ch] = cloneStats(); S.chTraits[ch] = S.traits.slice(); S.screen = "event"; render(); }
+function showPaywall() {
+  var pr = Premium.price(), buy = Premium.isBusy() ? "Bekle…" : "Tam sürümü aç" + (pr ? " · " + esc(pr) : "");
+  var old = document.getElementById("paywall"); if (old) old.remove();
+  var m = document.createElement("div"); m.className = "modal"; m.id = "paywall";
+  m.innerHTML = '<div class="modalCard"><h2>Hayat devam ediyor</h2><p>İlk ' + Premium.FREE_CH + ' bölüm ücretsizdi. Gerisini oynamak için tam sürümü tek seferlik satın alabilirsin. Reklam yok, abonelik yok.</p>' +
+    (Premium.message() ? '<p class="muted">' + esc(Premium.message()) + "</p>" : "") +
+    '<button class="primary" ' + (Premium.isBusy() ? "disabled " : "") + 'onclick="Premium.buy()">' + buy + "</button>" +
+    '<button class="secondary" ' + (Premium.isBusy() ? "disabled " : "") + 'onclick="Premium.restore()">Satın alımı geri yükle</button>' +
+    '<button class="secondary" onclick="document.getElementById(\'paywall\').remove()">Şimdilik değil</button></div>';
+  document.body.appendChild(m);
+}
+Premium.onChange(function () {
+  var pw = document.getElementById("paywall"); if (!pw) return;
+  if (Premium.isUnlocked()) { pw.remove(); nextChapter(); } else showPaywall();
+});
+function nextChapter() { if (Premium.needsFor(S.ch + 1)) { showPaywall(); return; } var ch = S.ch + 1; S.ch = ch; S.chFlags = S.chFlags || {}; S.chFlags[ch] = S.flags.slice(); S.plan = buildPlan(S, ch); S.pi = 0; S.chStart[ch] = cloneStats(); S.chTraits[ch] = S.traits.slice(); S.screen = "event"; render(); }
 
 /* ── final ── */
 function barsHtml() {
