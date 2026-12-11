@@ -5,7 +5,7 @@ var EN_DICT = {}, EN_UI = {};
 if (LANG === "en") document.documentElement.lang = "en";
 /* Çevrilecek (görünen) alanlar */
 var I18N_KEYS = { title: 1, text: 1, t: 1, r: 1, win: 1, crit: 1, fail: 1, bad: 1, kavsakGiris: 1, kavsakKazan: 1, kavsakKaybet: 1,
-  desc: 1, subtitle: 1, range: 1, endAge: 1, endText: 1, next: 1, name: 0 };
+  cause: 1, mid: 1, lakap: 1, q: 1, item: 1, desc: 1, subtitle: 1, range: 1, endAge: 1, endText: 1, next: 1, name: 0 };
 var I18N_MAPKEYS = { lines: 1, tagLine: 1 };  /* değerleri metin olan sözlükler */
 function i18nWalk(o, fn, key) {
   if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) { if (typeof o[i] === "string") { if (I18N_KEYS[key] || I18N_MAPKEYS[key]) o[i] = fn(o[i]); } else if (o[i] && typeof o[i] === "object") i18nWalk(o[i], fn, key); } return; }
@@ -51,7 +51,7 @@ var I18N_DOM = (function () {
     if (!rx) return s;
     var o = s.replace(rx, function (m) { return EN_UI[m] || m; });
     /* Kısa anahtarlar: emoji/ayraçla çevrili parçaları ayrı ayrı tam eşleştir ("🤝 Tam", "Orta · 🧠 Akıl") */
-    o = o.replace(/(^|\s·\s|^[^A-Za-zÇĞİÖŞÜçğıöşü0-9]+)([A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü ]*?)(?=\s·\s|\s*$)/g, function (m, a, w) {
+    o = o.replace(/(^|\s·\s[^A-Za-zÇĞİÖŞÜçğıöşü0-9·]*|^[^A-Za-zÇĞİÖŞÜçğıöşü0-9]+)([A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü ]*?)(?=\s·\s|\s*$)/g, function (m, a, w) {
       return EN_UI[w] ? a + EN_UI[w] : m;
     });
     return o;
