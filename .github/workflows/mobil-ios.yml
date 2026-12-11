@@ -1,0 +1,24 @@
+name: iOS derleme
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["mobil/**", "game.js", "rules.js", "content.js", "i18n.js", "lang/**", "style.css", "index.html", "iap.js"]
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Bağımlılıklar ve eşitleme
+        working-directory: mobil
+        run: |
+          npm ci
+          bash scripts/build-www.sh
+          npx cap sync ios
+      - name: Derleme denemesi (imzasız, simülatör)
+        working-directory: mobil/ios/App
+        run: |
+          if [ -d App.xcworkspace ]; then T="-workspace App.xcworkspace"; else T="-project App.xcodeproj"; fi
+          xcodebuild $T -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
