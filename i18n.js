@@ -49,7 +49,12 @@ var I18N_DOM = (function () {
     var t = s.trim(); if (!t) return s;
     if (EN_UI[t] != null && EN_UI[t] !== "") return s.replace(t, EN_UI[t]);
     if (!rx) return s;
-    return s.replace(rx, function (m) { return EN_UI[m] || m; });
+    var o = s.replace(rx, function (m) { return EN_UI[m] || m; });
+    /* Kısa anahtarlar: emoji/ayraçla çevrili parçaları ayrı ayrı tam eşleştir ("🤝 Tam", "Orta · 🧠 Akıl") */
+    o = o.replace(/(^|\s·\s|^[^A-Za-zÇĞİÖŞÜçğıöşü0-9]+)([A-Za-zÇĞİÖŞÜçğıöşü][A-Za-zÇĞİÖŞÜçğıöşü ]*?)(?=\s·\s|\s*$)/g, function (m, a, w) {
+      return EN_UI[w] ? a + EN_UI[w] : m;
+    });
+    return o;
   }
   function node(n) {
     if (n.nodeType === 3) { var v = n.nodeValue; if (n.__en === v) return; var o = tr(v); if (o !== v) { n.nodeValue = o; } n.__en = n.nodeValue; return; }

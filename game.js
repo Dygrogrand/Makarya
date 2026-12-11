@@ -1,3 +1,4 @@
+if (typeof LANG !== "undefined" && LANG === "en" && typeof DIFF !== "undefined") { var _dn = { veryEasy: "Very Easy", easy: "Easy", medium: "Medium", hard: "Hard", veryHard: "Very Hard" }; for (var _k in _dn) if (DIFF[_k]) DIFF[_k].label = _dn[_k]; }
 /* Makarya — arayüz ve akış */
 var S = newState();
 var CUR = null;          // o anki seçim: {e, c, idx, b, res, roll, mini}
