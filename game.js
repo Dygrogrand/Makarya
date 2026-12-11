@@ -83,7 +83,7 @@ function renderStart() {
     '<div class="row"><button class="secondary" onclick="showTutorial()">' + T("Nasıl oynanır?") + '</button>' +
     (loadMeta().lives ? '<button class="secondary" onclick="showGraveyard()">🪦 Koleksiyon</button>' : "") + "</div>" +
     '<div class="muted">Kız karakterin hikâyesi hazırlanıyor.</div>' +
-    '<div class="row langRow"><button class="secondary" onclick="toggleCurtain()" title="Sahne ekranı">🎬 ' + (curtainOff() ? "Kapalı" : "Açık") + '</button><button class="secondary' + (LANG === "tr" ? " on" : "") + '" onclick="setLang(\'tr\')">TR</button><button class="secondary' + (LANG === "en" ? " on" : "") + '" onclick="setLang(\'en\')">EN</button></div>');
+    '<div class="row langRow"><button class="secondary" onclick="toggleCurtain()" title="Sahne ekranı">🎬 ' + (curtainOff() ? "Kapalı" : "Açık") + '</button><button class="secondary' + (LANG === "tr" ? " on" : "") + '" onclick="setLang(\'tr\')">TR</button>' + (Object.keys(EN_DICT).length > 500 ? '<button class="secondary' + (LANG === "en" ? " on" : "") + '" onclick="setLang(\'en\')">EN</button>' : "") + '</div>');
 }
 function resume() {
   var sv = loadSave(); if (!sv) return; S = sv; CUR = null;
