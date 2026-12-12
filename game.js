@@ -41,9 +41,12 @@ function art(srcs, icon, kicker, title, text, tall) {
   return '<div class="art' + (tall ? " tall" : "") + '"><div class="artIcon">' + icon + "</div>" + imgTag(srcs) +
     '<div class="artCaption">' + (kicker ? '<div class="artMeta">' + esc(kicker) + "</div>" : "") + "<h1>" + esc(title) + "</h1>" + (text ? "<p>" + esc(text) + "</p>" : "") + "</div></div>";
 }
+var SND_KEY = null;
+function sndOnce(key, fn) { if (SND_KEY === key) return; SND_KEY = key; fn(); }
+function toggleSnd() { var on = Snd.toggle(); var b = document.getElementById("sndBtn"); if (b) b.textContent = on ? "🔊" : "🔇"; }
 function topbar(title) {
   return '<div class="topbar"><button class="topBtn" onclick="toggleBig()" aria-label="Yazı boyutu" style="font-size:13px">Aa</button><div class="brandWord">' + esc(title) +
-    '</div><button class="topBtn" onclick="showRules()" aria-label="Kurallar">?</button></div>' +
+    '</div><div class="topR"><button class="topBtn" id="sndBtn" onclick="toggleSnd()" aria-label="Ses">' + (Snd.isMuted() ? "🔇" : "🔊") + '</button><button class="topBtn" onclick="showRules()" aria-label="Kurallar">?</button></div></div>' +
     hudBar() + '<div class="progress"><i style="width:' + (S.plan && S.plan.length ? Math.round(100 * S.pi / S.plan.length) : 0) + '%"></i></div>';
 }
 function hudBar() {
@@ -84,7 +87,7 @@ function renderStart() {
     '<div class="row"><button class="secondary" onclick="showTutorial()">' + T("Nasıl oynanır?") + '</button>' +
     (loadMeta().lives ? '<button class="secondary" onclick="showGraveyard()">🪦 Koleksiyon</button>' : "") + "</div>" +
     '<div class="muted">Kız karakterin hikâyesi hazırlanıyor.</div>' +
-    '<div class="row langRow"><button class="secondary" onclick="toggleCurtain()" title="Sahne ekranı">🎬 ' + (curtainOff() ? "Kapalı" : "Açık") + '</button><button class="secondary' + (LANG === "tr" ? " on" : "") + '" onclick="setLang(\'tr\')">TR</button>' + (Object.keys(EN_DICT).length > 500 ? '<button class="secondary' + (LANG === "en" ? " on" : "") + '" onclick="setLang(\'en\')">EN</button>' : "") + '</div>');
+    '<div class="row langRow"><button class="secondary" onclick="toggleCurtain()" title="Sahne ekranı">🎬 ' + (curtainOff() ? "Kapalı" : "Açık") + '</button><button class="secondary' + (LANG === "tr" ? " on" : "") + '" onclick="setLang(\'tr\')">TR</button>' + '<button class="secondary' + (LANG === "en" ? " on" : "") + '" onclick="setLang(\'en\')">EN</button>' + '</div>');
 }
 function resume() {
   var sv = loadSave(); if (!sv) return; S = sv; CUR = null;
@@ -283,6 +286,7 @@ function famShiftHtml(res) {
 }
 function renderKavsakResult() {
   var e = CUR.e, c = CUR.c, res = CUR.res, o = res.outcome, win = o === "crit" || o === "win";
+  sndOnce(res, function () { Snd.kavsak(); setTimeout(function () { Snd.outcome(o); }, 700); });
   var title = kavsakPath(e, c, o);
   var roll = CUR.roll != null ? '<div class="kvRoll"><div class="kvDie">' + CUR.roll + "</div><span>Hedef " + CUR.b.need + "+<br>" + OUT_LABEL[o] + "</span></div>"
     : CUR.mini != null ? '<div class="kvRoll"><div class="kvDie small">%' + Math.round(CUR.mini * 100) + "</div><span>Mini oyun<br>" + OUT_LABEL[o] + "</span></div>" : "";
@@ -412,6 +416,7 @@ function lockedWhy(S, c, e) {
   return "";
 }
 function choose(idx) {
+  Snd.tap();
   var e = curEvent(S), c = e.choices[idx];
   if (!hasReq(S, c, e)) return;
   CUR = { e: e, c: c, idx: idx };
@@ -439,6 +444,7 @@ function rollDie() {
   var btn = document.getElementById("rollBtn"); if (!btn || btn.disabled) return;
   btn.disabled = true; var bk = document.getElementById("backBtn"); if (bk) bk.disabled = true;
   if (!S.lock) { S.lock = { idx: CUR.idx, roll: 1 + Math.floor(Math.random() * 20) }; S.screen = "check"; save(); }
+  Snd.roll();
   var d = document.getElementById("die"); d.classList.add("spin");
   try { d.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { d.scrollIntoView(); }
   var n = 0;
@@ -460,6 +466,7 @@ function renderResult() {
   if (!CUR && S.last) restoreCur();
   if (CUR && CUR.e && CUR.e.kavsak) return renderKavsakResult();
   var e = CUR.e, c = CUR.c, res = CUR.res, o = res.outcome;
+  sndOnce(res, function () { Snd.outcome(o); });
   var rollCard = "";
   if (CUR.roll != null) rollCard = '<div class="rollCard"><div class="l">Atılan zar</div><div class="v">' + CUR.roll + '</div><div class="t">Hedef ' + CUR.b.need + "+</div></div>";
   else if (CUR.mini != null) rollCard = '<div class="rollCard"><div class="l">Mini oyun skoru</div><div class="v">%' + Math.round(CUR.mini * 100) + '</div><div class="t">' + OUT_LABEL[o] + "</div></div>";
@@ -502,6 +509,7 @@ function highlights(ch, n) {
     .map(function (l) { return '<div class="logItem"><small>' + esc(l.age) + " · " + esc(l.title) + " · " + OUT_LABEL[l.outcome] + "</small>" + esc(l.choice) + "</div>"; }).join("");
 }
 function renderChapterEnd() {
+  sndOnce("ch" + S.ch + "-" + (S.dead ? 1 : 0), function () { Snd.chapter(); });
   var ch = S.ch, C = CHAPTERS[ch], ev = EVENTS.filter(function (x) { return x.id === C.endImg; })[0];
   var before = S.chTraits[ch] || [], gained = S.traits.filter(function (t) { return before.indexOf(t) < 0; });
   var hl = highlights(ch, 3);
@@ -615,6 +623,7 @@ function recordLife() {
   saveMeta(m); save();
 }
 function renderFinal() {
+  sndOnce("final-" + (S.dead ? 1 : 0) + "-" + (S.ch || 0), function () { if (S.dead) Snd.toll(); else Snd.life(); });
   recordLife();
   var a = archetype(S), gender = S.gender === "kiz" ? "Kız" : "Erkek", dead = S.dead;
   var C = CHAPTERS[S.ch], before = S.chTraits[S.ch] || [];
@@ -761,20 +770,7 @@ function stopMini() {
 function later(fn, ms) { MG.timers.push(setTimeout(fn, ms)); }
 
 /* ── mini oyun "juice": dosya indirmeden anlık sentezlenen ses + ekran tepkisi ── */
-var MG_AC = null;
-function mgTone(freq, dur, type, gain) {
-  try {
-    if (!MG_AC) MG_AC = new (window.AudioContext || window.webkitAudioContext)();
-    if (MG_AC.state === "suspended") MG_AC.resume();
-    var t0 = MG_AC.currentTime, osc = MG_AC.createOscillator(), g = MG_AC.createGain();
-    osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(0, t0);
-    g.gain.linearRampToValueAtTime(gain || 0.16, t0 + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    osc.connect(g); g.connect(MG_AC.destination);
-    osc.start(t0); osc.stop(t0 + dur + 0.02);
-  } catch (err) { /* ses çalışmazsa oyun sessizce devam eder */ }
-}
+function mgTone(freq, dur, type, gain) { Snd.tone(freq, dur, type, gain); }
 function mgHit(comboN) { mgTone(500 + Math.min(comboN || 1, 6) * 60, 0.16, "sine", 0.17); }
 function mgMiss() { mgTone(150, 0.22, "sawtooth", 0.12); }
 function mgGo() { mgTone(720, 0.05, "square", 0.05); }

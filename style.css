@@ -12,11 +12,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 body{display:flex;justify-content:center}
 button{font:inherit;color:inherit;cursor:pointer}
 button:disabled{cursor:default}
-#app{width:100%;max-width:480px;height:100dvh;overflow:hidden;background:var(--paper);box-shadow:0 0 50px rgba(0,0,0,.5);position:relative}
+#app{width:100%;max-width:480px;height:100dvh;overflow:hidden;box-sizing:border-box;padding-top:env(safe-area-inset-top);background:linear-gradient(#0f0f0f,#0f0f0f) top/100% env(safe-area-inset-top) no-repeat,var(--paper);box-shadow:0 0 50px rgba(0,0,0,.5);position:relative}
 .screen{height:100%;display:flex;flex-direction:column;overflow:hidden}
 
 /* Üst çubuk */
-.topbar{flex:0 0 52px;background:#0f0f0f;color:#fff;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;padding:0 10px;gap:6px}
+.topR{display:flex;gap:6px;justify-self:end}.topbar{flex:0 0 52px;background:#0f0f0f;color:#fff;display:grid;grid-template-columns:40px 1fr auto;align-items:center;padding:0 10px;gap:6px}
 .brandWord{font-family:var(--serif);font-size:17px;font-weight:800;text-align:center;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topBtn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;font-size:17px;font-weight:900;display:grid;place-items:center}
 .progress{height:3px;background:#2a2622;flex:0 0 3px}
@@ -459,7 +459,7 @@ button:disabled{cursor:default}
 .langRow{justify-content:center;gap:8px;margin-top:10px}.langRow .secondary{flex:0 0 auto;min-width:56px}.langRow .secondary.on{outline:2px solid currentColor;font-weight:700}
 .hud{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;background:#1a1714;color:#e9e1d3;font-size:12px;padding:5px 8px;border-top:1px solid #2a2622}.hud span{white-space:nowrap}
 .hud{cursor:pointer}.hud:active{background:#2a2622}
-.topbar{flex:0 0 34px;grid-template-columns:26px 1fr 26px;padding:0 10px}.brandWord{font-size:15px}.topBtn{width:24px;height:24px;font-size:13px;border-color:rgba(255,255,255,.25)}.hud{border-top:0;padding:2px 8px 6px}
+.topbar{flex:0 0 34px;grid-template-columns:26px 1fr auto;padding:0 10px}.brandWord{font-size:15px}.topBtn{width:24px;height:24px;font-size:13px;border-color:rgba(255,255,255,.25)}.hud{border-top:0;padding:2px 8px 6px}
 .chEnd .logList{color:inherit}.chEnd .logItem{color:var(--ink,#241d17)}.chEnd .logItem small{color:var(--muted)}
 .dfCell span{display:block;line-height:1}.dfCell .dfTilt{transform:rotate(-17deg)}.dfCell .dfSmall{transform:scale(.72)}.dfCell .dfFade{opacity:.5}.dfCell .dfDark{filter:brightness(.55)}
 .chEnd .kvWaits,.chEnd .kvWaits b{color:#3c3226}.chEnd .kvWaits .kvWaitsT{color:#8a6212}.chEnd .kvWaits.lost .kvWaitsT{color:#9b3a24}
