@@ -76,12 +76,12 @@ function renderStart() {
   var sv = loadSave(), saveHtml = "";
   if (sv) {
     var e = EV_BY_ID[sv.plan[Math.min(sv.pi, sv.plan.length - 1)]];
-    saveHtml = '<div class="saveCard"><div><b>' + T("Kaldığın yer") + '</b><small>' + esc(sv.family) + " ailesi · " + esc(eventAge(sv, e)) + " · " + esc(e.title) +
+    saveHtml = '<div class="saveCard"><div><b>▶ ' + T("Kaldığın yer") + '</b><small>' + esc(sv.family) + " ailesi · " + esc(eventAge(sv, e)) + " · " + esc(e.title) +
       '</small></div><button onclick="resume()">' + T("DEVAM ET") + '</button></div>';
   }
   shell("Makarya", art(["img/baslangic.webp"], "🌇", "HAYAT ZARI", "Makarya", T("Aynı şehir, birbirinden çok farklı hayatlar."), true),
-    '<div class="sectionTitle">' + T("Bir hayat başlıyor.") + '</div>' +
-    '<div class="sectionSub">' + T("Hayatındaki pek çok şeyi seçemeyeceksin. Ama bu kez bazı cevapları sen vereceksin.") + '</div>' + saveHtml +
+    saveHtml + '<div class="sectionTitle">' + T("Bir hayat başlıyor.") + '</div>' +
+    '<div class="sectionSub">' + T("Hayatındaki pek çok şeyi seçemeyeceksin. Ama bu kez bazı cevapları sen vereceksin.") + '</div>' +
     '<div class="genderRow"><button class="genderBtn kiz soon" disabled><span>👧</span> Kız<em>Yakında</em></button>' +
     '<button class="genderBtn erkek" onclick="startGame(\'erkek\')"><span>👦</span> Erkek</button></div>' +
     '<div class="row"><button class="secondary" onclick="showTutorial()">' + T("Nasıl oynanır?") + '</button>' +
