@@ -682,7 +682,7 @@ function shareCard() {
     var tr = S.traits.slice(-3);
     if (tr.length) { ctx.fillStyle = "#c9bca4"; ctx.font = "700 28px sans-serif"; y = wrapText(ctx, tr.map(function (t) { return "🏅 " + t; }).join("   "), W / 2, y, 940, 38); }
     if ((S.lakaplar || []).length) { ctx.fillStyle = "#e7dbc4"; ctx.font = "italic 28px Georgia, serif"; wrapText(ctx, "Mahalle ona " + S.lakaplar.slice(-2).map(function (l) { return "“" + l.n + "”"; }).join(", ") + " dedi.", W / 2, y + 8, 940, 36); }
-    ctx.fillStyle = "#d8b16a"; ctx.font = "800 30px sans-serif"; ctx.fillText("Sen nasıl biterdin?", W / 2, H - 78);
+    ctx.fillStyle = "#d8b16a"; ctx.font = "800 30px sans-serif"; ctx.fillText("Arkandan ne diyecekler?", W / 2, H - 78);
     ctx.fillStyle = "#8f836f"; ctx.font = "700 26px sans-serif"; ctx.fillText("dygrogrand.github.io/Makarya", W / 2, H - 36);
     cv.toBlob(function (blob) {
       if (!blob) return;
@@ -693,7 +693,7 @@ function shareCard() {
         rd.onload = function () {
           var b64 = String(rd.result).split(",")[1];
           plug.Filesystem.writeFile({ path: "makarya-hayat-karti.png", data: b64, directory: "CACHE" })
-            .then(function (r) { return plug.Share.share({ title: "Makarya", text: "Makarya'da " + a.title + " oldum. Sen nasıl biterdin?", url: r.uri }); })
+            .then(function (r) { return plug.Share.share({ title: "Makarya", text: "Makarya'da " + a.title + " oldum. Arkandan ne diyecekler?", url: r.uri }); })
             .catch(function () {});
         };
         rd.readAsDataURL(blob);
@@ -701,7 +701,7 @@ function shareCard() {
       }
       try {
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          navigator.share({ files: [file], title: "Makarya", text: "Makarya'da " + a.title + " oldum. Sen nasıl biterdin?" }).catch(function () {});
+          navigator.share({ files: [file], title: "Makarya", text: "Makarya'da " + a.title + " oldum. Arkandan ne diyecekler?" }).catch(function () {});
           return;
         }
       } catch (e) {}

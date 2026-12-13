@@ -13,7 +13,7 @@ Makarya, bir mahallede doğup yaşlanana kadar seçimlerinle yön verdiğin kara
 • Hayatın sonunda sana özel bir unvan ve paylaşılabilir hayat kartı
 • Hesap yok, reklam yok, internet gerekmez
 
-Sen nasıl biterdin?
+Arkandan ne diyecekler?
 
 ## English (taslak; çeviri bitince son haline gelir)
 **Name:** Makarya: Roll of Life
