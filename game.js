@@ -172,7 +172,7 @@ function choiceCard(e, c, idx) {
   var help = [], hurt = [], earn = [], risk = [], sub, chance;
   if (c.direct) {
     sub = "Kesin sonuç, zar yok";
-    chance = '<div class="chance hi">✓<small>kesin</small></div>';
+    chance = '<div class="chance hi">✓<small>' + T("kesin") + "</small></div>";
     Object.keys(c.direct).forEach(function (k) { earn.push(pvChip("pvSure", STAT_ICONS[k] + " " + esc(k) + " <b>" + signed(c.direct[k]) + "</b>")); });
   } else {
     var b = needBreakdown(S, e, c), d = DIFF[c.diff], famHelp = false;
@@ -188,15 +188,15 @@ function choiceCard(e, c, idx) {
     if (c.mini) chance = '<div class="chance">🎮<small>beceri</small></div>';
     else {
       var p = Math.round(successChance(b.need) * 100);
-      chance = '<div class="chance ' + (p >= 65 ? "hi" : p < 40 ? "lo" : "") + '">%' + p + "<small>şans</small></div>";
+      chance = '<div class="chance ' + (p >= 65 ? "hi" : p < 40 ? "lo" : "") + '">' + pctS(p) + "<small>" + T("şans") + "</small></div>";
     }
-    earn.push(pvChip("pvSure", STAT_ICONS[c.stat] + " " + esc(c.stat) + " <b>+" + d.succ + '</b> <span class="pvDim">(kritik +' + d.crit + ")</span>"));
+    earn.push(pvChip("pvSure", STAT_ICONS[c.stat] + " " + esc(c.stat) + " <b>+" + d.succ + '</b> <span class="pvDim">(' + T("kritik") + " +" + d.crit + ")</span>"));
   }
   if (c.trait && S.traits.indexOf(c.trait) < 0) earn.push(pvChip("pvEarn", "🏅 " + esc(c.trait)));
   if (c.varlik != null && c.varlik > varlikOf(S)) earn.push(pvChip("pvEarn", "💰 Maddi durum → " + TIERS[c.varlik]));
   if (c.varlikKayip && varlikOf(S) > 0) earn.push(pvChip("pvHurt", "💰 Maddi durum ↓ " + TIERS[Math.max(0, varlikOf(S) - c.varlikKayip)]));
   if (c.paraFail && varlikOf(S) > 0) risk.push(pvChip("pvHurt", "💰 Başarısızsan maddi durum ↓"));
-  if (c.risk) risk.push(pvChip("pvHurt", "☠️ Ölüm riski %" + Math.round(c.risk.p * 100)));
+  if (c.risk) risk.push(pvChip("pvHurt", "☠️ " + T("Ölüm riski") + " " + pctS(Math.round(c.risk.p * 100))));
   var hapisIn = function (k) { return c[k] && flagList(c[k]).indexOf("hapis") >= 0; };
   if (hapisIn("flag")) risk.push(pvChip("pvHurt", "⛓️ Hapis"));
   else if (hapisIn("flagFail")) risk.push(pvChip("pvHurt", "⛓️ Başarısızlıkta hapis"));
@@ -570,6 +570,7 @@ function itibarNoteHtml(ch) {
   var tip = d === 2 ? "Ailen arkanda: iyi huyları tam çalışıyor." : d === 1 ? "Aile mesafeli: iyi huyların etkisi azaldı, kötü huylar sürüyor. İtibar ve gönül yükselirse yeniden açılır." : "Aile küs: iyi huyların neredeyse etkisi kalmadı, kötü huylar sürüyor. Barışmak için itibar ve gönül gerek.";
   return '<h3 class="sectionTitle" style="font-size:18px">Aile durumu</h3><div class="kvWaits' + (lost || d === 0 ? " lost" : "") + '"><div class="kvWaitsT">🏠 ' + esc(S.family) + ' ailesi</div><div>' + head + "</div><div>" + tip + "</div><ul>" + lines.join("") + "</ul></div>";
 }
+function pctS(n) { return LANG === "en" ? n + "%" : "%" + n; }
 function showPaywall() {
   var pr = Premium.price(), buy = Premium.isBusy() ? "Bekle…" : "Tam sürümü aç" + (pr ? " · " + esc(pr) : "");
   var old = document.getElementById("paywall"); if (old) old.remove();
